@@ -29,6 +29,7 @@ const THEME_DIR = join(TOOLS, "shopify", "theme");
 const THEME_FILES = [
   ["index.json", "templates/index.json"],
   ["robots.txt.liquid", "templates/robots.txt.liquid"],
+  ["theme.liquid", "layout/theme.liquid"], // redirects storefront pages to riccisausage.com
 ];
 const DRY_RUN = process.argv.includes("--dry-run");
 

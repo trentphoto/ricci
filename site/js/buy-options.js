@@ -77,7 +77,15 @@
     " ... on SellingPlanFixedAmountPriceAdjustment { adjustmentAmount { amount } }" +
     " ... on SellingPlanFixedPriceAdjustment { price { amount } } } } } } } } } }";
 
-  var state = { mode: "once", planId: null, sauce: false, hot: 0, sweet: 0 };
+  /* <html data-sub-perk="meatballs"> (shop/subscribe.html): subscribing costs the
+     same as one-time and the perk is free meatballs, so the $20 plan discount is
+     not shown. Needs a 0%-discount selling plan in Shopify before launch, or
+     checkout still takes the plan's discount. */
+  var PERK = document.documentElement.getAttribute("data-sub-perk") === "meatballs";
+  /* On the subscribe page one-time and subscribe are different Shopify products:
+     one-time = the page's data-id (ricci-10lb-box), subscribe = this one. */
+  var SUB_PRODUCT = PERK ? "ricci-10lb-box-free-meatballs" : null;
+  var state = { mode: PERK ? "sub" : "once", planId: null, sauce: false, hot: 0, sweet: 0 };
   var plans = [];
   var saucePlans = []; // the sauce's own plans (no $20 off); matched to the box's frequency
   var boxes = [];
@@ -91,6 +99,7 @@
   }
 
   function subPrice(plan, price) {
+    if (PERK) return price;
     var adj = plan && plan.priceAdjustments[0] && plan.priceAdjustments[0].adjustmentValue;
     if (!adj) return price;
     if (adj.adjustmentPercentage != null) return price * (1 - adj.adjustmentPercentage / 100);
@@ -164,19 +173,20 @@
         '<input type="radio" name="bo-mode-' + n + '" value="once"' + (state.mode === "once" ? " checked" : "") + '>' +
         '<span class="bo-opt-title">One-time order</span>' +
         '<span class="bo-opt-price">' + fmt(price) + '</span>' +
+        (PERK ? '<span class="bo-opt-body"><span class="bo-opt-sub">No free meatballs.</span></span>' : '') +
       '</label>';
 
     if (plans.length) {
       html +=
         '<label class="bo-opt' + (state.mode === "sub" ? " is-on" : "") + '">' +
           '<input type="radio" name="bo-mode-' + n + '" value="sub"' + (state.mode === "sub" ? " checked" : "") + '>' +
-          '<span class="bo-opt-title">Subscribe &amp; save</span>' +
+          '<span class="bo-opt-title">' + (PERK ? 'Subscribe &middot; free meatballs for life' : 'Subscribe &amp; save') + '</span>' +
           '<span class="bo-opt-price">' +
             (save > 0 ? '<span class="bo-save">Save ' + fmt(save) + '</span> ' : '') +
             fmt(sub) + (save > 0 ? ' <s>' + fmt(price) + '</s>' : '') +
           '</span>' +
           '<span class="bo-opt-body">' +
-            '<span class="bo-opt-sub">' + (save > 0 ? 'Save ' + fmt(save) + ' on every box. ' : '') + 'Skip or cancel anytime.</span>' +
+            '<span class="bo-opt-sub">' + (PERK ? '2 lb of Lil\'s meatballs free in every box, for life. ' : save > 0 ? 'Save ' + fmt(save) + ' on every box. ' : '') + 'Skip or cancel anytime.</span>' +
             '<select class="bo-freq" aria-label="Delivery frequency">' +
               plans.map(function (p) {
                 return '<option value="' + p.id + '"' + (plan && p.id === plan.id ? " selected" : "") + '>' + p.label + '</option>';
@@ -267,7 +277,7 @@
     }
     var q = window.RicciShopifyCart.query;
     Promise.all([
-      q(PLANS_QUERY, { handle: PRODUCT }).then(parsePlans),
+      q(PLANS_QUERY, { handle: SUB_PRODUCT || PRODUCT }).then(parsePlans),
       q(PLANS_QUERY, { handle: ADDON.id }).then(parsePlans).catch(function () { return []; })
     ].concat(SAUSAGE.reduce(function (all, a) {
       return all.concat(SIZES.map(function (z) {
@@ -295,6 +305,8 @@
       p.weeks = m ? parseInt(m[1], 10) * (/month/i.test(m[2]) ? 4 : 1) : 99;
       p.label = m ? "Every " + m[1] + " " + m[2] : p.name;
     });
+    // Subscribe page: only 4, 6, 8 and 10 weeks in the cadence drop-down.
+    if (PERK) out = out.filter(function (p) { return [4, 6, 8, 10].indexOf(p.weeks) !== -1; });
     return out.sort(function (a, b) { return a.weeks - b.weeks; });
   }
 
@@ -310,7 +322,18 @@
   function lines(id, variantId, zone) {
     if (id !== PRODUCT || !boxes.length) return null;
     var out = [{ variantId: variantId, qty: 1 }];
+    if (SUB_PRODUCT && state.mode === "sub") {
+      // Same mix, subscription product.
+      var se = window.RicciShopifyVariants && window.RicciShopifyVariants[SUB_PRODUCT];
+      var mix = (window.RicciPackMix && window.RicciPackMix.get(id)) || "mixed";
+      var sv = se && ((se.mixes && se.mixes[mix]) || se.zones);
+      if (!sv || !sv.A) return null;
+      out[0].variantId = sv.A.variantId;
+    }
     if (state.mode === "sub" && selectedPlan()) out[0].sellingPlanId = selectedPlan().id;
+    // Holiday bonus (shop/subscribe.html?h=…): a $0 product, subscribers only, first box.
+    var bonus = window.RicciHolidayBonus && window.RicciShopifyVariants && window.RicciShopifyVariants[window.RicciHolidayBonus];
+    if (bonus && state.mode === "sub" && bonus.variantId) out.push({ variantId: bonus.variantId, qty: 1 });
     if (state.sauce) {
       var map = window.RicciShopifyVariants;
       var entry = map && map[ADDON.id];

@@ -49,6 +49,8 @@ const KEEP_SUFFIX = "A";
 const DESCRIPTIONS_ONLY = ARGS.has("--descriptions");
 const DROP_ZONES = ARGS.has("--drop-zone-variants");
 
+let HEADLESS_IDS = [];
+
 const BUNDLES = [
   {
     handle: "pittsburgh-italian-pack",
@@ -204,6 +206,62 @@ const BUNDLES = [
     description:
       "<p>20 lb of Ricci's uncooked sweet Italian sausage rope, added to your Italian Pack. Ships frozen with your order.</p>",
     tags: ["Sausage", "Add-on", "Frozen"],
+  },
+  {
+    // Subscribe page (shop/subscribe.html), 2026-11-28: one-time only, no selling plans.
+    handle: "ricci-10lb-box",
+    headlessOnly: true,
+    title: "The Ricci's 10 lb Box",
+    base: 189,
+    tier: "med",
+    skuPrefix: "RIC-BOX10",
+    // TODO: confirm shipping weight incl. cold packs (10 lb of meat)
+    weightLb: 11,
+    status: "ACTIVE",
+    mixes: [
+      { key: "mixed", label: "Hot & Sweet", sku: "" },
+      { key: "hot", label: "All Hot", sku: "HOT-" },
+      { key: "sweet", label: "All Sweet", sku: "SWEET-" },
+    ],
+    description:
+      "<p>5 lb sweet and 5 lb hot Italian sausage (or 10 lb of either), each a 5 lb box of rope. Shipped frozen in an insulated box with cold packs.</p>",
+    tags: ["Bundle", "Frozen"],
+  },
+  {
+    // Subscribe page: subscription only (set "only sell with a selling plan" in admin). Free meatballs for life.
+    handle: "ricci-10lb-box-free-meatballs",
+    headlessOnly: true,
+    title: "The Ricci's 10 lb Box + Free Meatballs (Subscription)",
+    base: 189,
+    tier: "med",
+    skuPrefix: "RIC-BOX10MB",
+    // TODO: confirm shipping weight incl. cold packs (12 lb of meat)
+    weightLb: 13,
+    status: "ACTIVE",
+    mixes: [
+      { key: "mixed", label: "Hot & Sweet", sku: "" },
+      { key: "hot", label: "All Hot", sku: "HOT-" },
+      { key: "sweet", label: "All Sweet", sku: "SWEET-" },
+    ],
+    description:
+      "<p>5 lb sweet and 5 lb hot Italian sausage (or 10 lb of either), plus 2 lb of Lil's hand-rolled meatballs free in every box for as long as you subscribe. Shipped frozen in an insulated box with cold packs.</p>",
+    tags: ["Bundle", "Subscription", "Frozen"],
+  },
+  {
+    // Holiday bonus for the subscribe page: added to the cart beside the subscription box. Draft until wired.
+    handle: "free-lils-sausage-roll",
+    headlessOnly: true,
+    title: "Free Lil's Sausage Roll (Holiday Bonus)",
+    base: 0,
+    tier: "none",
+    single: true,
+    skuPrefix: "RIC-ROLL-FREE",
+    weightLb: 2,
+    productType: "Add-on",
+    status: "ACTIVE",
+    description:
+      "<p>One of Lil's sausage rolls, free with your subscription box. Mancini's dough, hot sausage, Grande cheese. Baked at the shop, then frozen.</p>",
+    tags: ["Sausage Rolls", "Add-on", "Frozen", "Holiday Bonus"],
   },
 ];
 
@@ -379,6 +437,7 @@ function upsertProduct(bundle, existing) {
 function fetchPublicationIds() {
   const data = runGraphQL(join(GRAPHQL, "publications.query.graphql"), {});
   const nodes = data?.publications?.nodes || [];
+  HEADLESS_IDS = nodes.filter((p) => /Headless/.test(p.name)).map((p) => p.id);
   return nodes.filter((p) => p.name === "Online Store" || /Headless/.test(p.name)).map((p) => p.id);
 }
 
@@ -555,8 +614,10 @@ async function main() {
           sku: v.sku,
           price: v.price,
         }));
+        const headlessIds = HEADLESS_IDS;
         if (publicationIds.length && verified?.id && (bundle.status || "ACTIVE") === "ACTIVE") {
-          publishProduct(verified.id, publicationIds);
+          // headlessOnly: sold only through riccisausage.com, never listed on the Shopify storefront.
+          publishProduct(verified.id, bundle.headlessOnly ? publicationIds.filter((id) => headlessIds.includes(id)) : publicationIds);
           result.published = true;
         }
       }

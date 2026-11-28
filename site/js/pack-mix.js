@@ -14,7 +14,7 @@
   "use strict";
 
   // Same mixes on the sauce version (test H) — its own Shopify product.
-  var PRODUCTS = ["pittsburgh-italian-pack", "pittsburgh-italian-pack-sauce"];
+  var PRODUCTS = ["pittsburgh-italian-pack", "pittsburgh-italian-pack-sauce", "ricci-10lb-box"];
   var MIXES = [
     { key: "mixed", name: "Hot &amp; Sweet", sub: "5 lb &middot; 5 lb", slab: "" },
     { key: "hot", name: "All Hot", sub: "10 lb", slab: "is-mid" },

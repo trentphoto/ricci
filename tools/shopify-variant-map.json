@@ -342,5 +342,116 @@
         }
       }
     }
+  },
+  "hot-italian-sausage-5lb": {
+    "productId": "gid://shopify/Product/16006867386528",
+    "title": "Hot Italian Sausage (5 lb)",
+    "variantId": "gid://shopify/ProductVariant/68724781580448",
+    "sku": "RIC-HOT-5",
+    "price": "44.99"
+  },
+  "sweet-italian-sausage-5lb": {
+    "productId": "gid://shopify/Product/16006867419296",
+    "title": "Sweet Italian Sausage (5 lb)",
+    "variantId": "gid://shopify/ProductVariant/68724781613216",
+    "sku": "RIC-SWEET-5",
+    "price": "44.99"
+  },
+  "lils-meatballs-2lb": {
+    "productId": "gid://shopify/Product/16006867452064",
+    "title": "Lil's Hand-Rolled Meatballs (2 lb)",
+    "variantId": "gid://shopify/ProductVariant/68724781645984",
+    "sku": "RIC-MB-2",
+    "price": "18.99"
+  },
+  "lils-sausage-roll": {
+    "productId": "gid://shopify/Product/16006867550368",
+    "title": "Lil's Sausage Roll",
+    "variantId": "gid://shopify/ProductVariant/68724781711520",
+    "sku": "RIC-ROLL-1",
+    "price": "13.99"
+  },
+  "ricci-10lb-box": {
+    "productId": "gid://shopify/Product/16006868828320",
+    "title": "The Ricci's 10 lb Box",
+    "zones": {
+      "A": {
+        "variantId": "gid://shopify/ProductVariant/68724785250464",
+        "sku": "RIC-BOX10-A",
+        "price": "189.00",
+        "label": "Hot & Sweet"
+      }
+    },
+    "mixes": {
+      "mixed": {
+        "A": {
+          "variantId": "gid://shopify/ProductVariant/68724785250464",
+          "sku": "RIC-BOX10-A",
+          "price": "189.00",
+          "label": "Hot & Sweet"
+        }
+      },
+      "hot": {
+        "A": {
+          "variantId": "gid://shopify/ProductVariant/68724785283232",
+          "sku": "RIC-BOX10-HOT-A",
+          "price": "189.00",
+          "label": "All Hot"
+        }
+      },
+      "sweet": {
+        "A": {
+          "variantId": "gid://shopify/ProductVariant/68724785316000",
+          "sku": "RIC-BOX10-SWEET-A",
+          "price": "189.00",
+          "label": "All Sweet"
+        }
+      }
+    }
+  },
+  "ricci-10lb-box-free-meatballs": {
+    "productId": "gid://shopify/Product/16006868861088",
+    "title": "The Ricci's 10 lb Box + Free Meatballs (Subscription)",
+    "zones": {
+      "A": {
+        "variantId": "gid://shopify/ProductVariant/68724785348768",
+        "sku": "RIC-BOX10MB-A",
+        "price": "189.00",
+        "label": "Hot & Sweet"
+      }
+    },
+    "mixes": {
+      "mixed": {
+        "A": {
+          "variantId": "gid://shopify/ProductVariant/68724785348768",
+          "sku": "RIC-BOX10MB-A",
+          "price": "189.00",
+          "label": "Hot & Sweet"
+        }
+      },
+      "hot": {
+        "A": {
+          "variantId": "gid://shopify/ProductVariant/68724785381536",
+          "sku": "RIC-BOX10MB-HOT-A",
+          "price": "189.00",
+          "label": "All Hot"
+        }
+      },
+      "sweet": {
+        "A": {
+          "variantId": "gid://shopify/ProductVariant/68724785414304",
+          "sku": "RIC-BOX10MB-SWEET-A",
+          "price": "189.00",
+          "label": "All Sweet"
+        }
+      }
+    }
+  },
+  "free-lils-sausage-roll": {
+    "productId": "gid://shopify/Product/16006868926624",
+    "title": "Free Lil's Sausage Roll (Holiday Bonus)",
+    "variantId": "gid://shopify/ProductVariant/68724785479840",
+    "sku": "RIC-ROLL-FREE",
+    "price": "0.00"
   }
 }
