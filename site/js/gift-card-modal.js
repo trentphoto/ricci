@@ -17,13 +17,13 @@
       '      <button type="button" class="order-close" data-gift-close aria-label="Close">×</button>' +
       '    </div>' +
       '    <div class="order-options order-options--two">' +
-      '      <a class="order-option order-option--pickup" href="' + URLS.store + '" rel="noopener">' +
+      '      <a class="order-option order-option--shop" href="' + URLS.store + '" rel="noopener">' +
       '        <span class="order-option-num">01</span>' +
       '        <span class="order-option-title">In the Shop</span>' +
       '        <span class="order-option-desc">Redeem at our McKees Rocks counter</span>' +
       '        <span class="order-option-note">Not valid online</span>' +
       '      </a>' +
-      '      <a class="order-option order-option--ship" href="' + URLS.online + '" rel="noopener">' +
+      '      <a class="order-option order-option--online" href="' + URLS.online + '" rel="noopener">' +
       '        <span class="order-option-num">02</span>' +
       '        <span class="order-option-title">Online</span>' +
       '        <span class="order-option-desc">Redeem at checkout for shipped boxes</span>' +

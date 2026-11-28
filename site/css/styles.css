@@ -7164,3 +7164,14 @@ a.order-option { text-decoration: none; }
   .oi-store { width: 130px; }
   .order-option--pickup .order-option-title { font-size: 1.4rem; }
 }
+
+/* Gift card chooser: equal square cards (opt out of Order Now v2 layout) */
+.order-options--two { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; padding: 48px 56px 56px; }
+.order-options--two .order-option { aspect-ratio: 1; }
+@media (max-width: 768px) {
+  .order-options--two { padding: 32px 24px 36px; }
+}
+@media (max-width: 520px) {
+  .order-options--two { grid-template-columns: 1fr; }
+  .order-options--two .order-option { aspect-ratio: auto; min-height: 120px; }
+}
