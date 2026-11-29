@@ -65,16 +65,16 @@
      ?h=<key> → that holiday's wrapper + bonus. Bonus is the only thing a holiday
      changes besides copy. kind: "first" = first box only, "life" = every box. */
   window.HOLIDAYS = {
-    smallbizsaturday: { eyebrow: "Small Business Weekend", ends: "Ends Sunday 11:59 pm ET", closer: "Support a Family Shop Since 1945.",
+    smallbizsaturday: { eyebrow: "Small Business Weekend", ends: " · Ends Sunday 11:59 pm ET", closer: "Support a Family Shop Since 1945.",
                  bonus: "Lil's sausage roll", qty: "FREE 1", kind: "life", handle: "free-lils-sausage-roll", img: "../assets/img/sausage-rolls-tray.webp",
                  desc: "Mancini's dough wrapped around our hot sausage and Grande cheese, baked at the shop, then frozen." },
-    christmas: { eyebrow: "Christmas Offer", ends: "Ends [DATE — ship-by cutoff]", closer: "Put It on the Christmas Table.",
+    christmas: { eyebrow: "Christmas Offer", ends: "", closer: "Put It on the Christmas Table.",
                  bonus: "Lil's sausage roll", qty: "FREE 1", kind: "first", handle: "free-lils-sausage-roll", img: "../assets/img/sausage-rolls-tray.webp",
                  desc: "Mancini's dough wrapped around our hot sausage and Grande cheese, baked at the shop, then frozen." },
-    newyear:   { eyebrow: "New Year Offer", ends: "Ends [DATE]", closer: "Start the Year Stocked.",
+    newyear:   { eyebrow: "New Year Offer", ends: "", closer: "Start the Year Stocked.",
                  bonus: "Lil's sausage roll", qty: "FREE 1", kind: "life", handle: "free-lils-sausage-roll", img: "../assets/img/sausage-rolls-tray.webp",
                  desc: "Mancini's dough wrapped around our hot sausage and Grande cheese, baked at the shop, then frozen." },
-    easter:    { eyebrow: "Easter Offer", ends: "Ends [DATE]", closer: "Set the Easter Table.",
+    easter:    { eyebrow: "Easter Offer", ends: "", closer: "Set the Easter Table.",
                  bonus: "quart of Lil's sauce", qty: "FREE 1 qt", kind: "first", img: "../assets/img/lils-tomato-sauce-quart.webp",
                  desc: "The same San Marzano sauce we ladle on every meatball and sausage sandwich at the shop. Made in-house, frozen in a quart tub." }
   };
@@ -101,7 +101,7 @@
   </script>
   <style>.is-base [data-holiday-only]{display:none!important}.is-holiday [data-base-only]{display:none!important}</style>
   <div data-holiday-only class="holiday-banner" style="background:#7a1f1f;color:#fff;text-align:center;padding:10px 16px;font-weight:600;font-size:0.95rem;">
-    <span data-h="banner"></span> &middot; <span data-h="ends"></span>
+    <span data-h="banner"></span><span data-h="ends"></span>
   </div>
 
   <header class="site-header">
@@ -191,7 +191,7 @@
               <li><span class="pdp-manifest-qty">FREE 2 lb</span><span>Hand-rolled meatballs — ~16 at 2 oz, raw, in a clear bag. Every box, for life.</span></li>
               <li data-holiday-only><span class="pdp-manifest-qty" data-h="qty"></span><span><b data-h="bonus"></b> — <span data-h="descline"></span></span></li>
             </ul>
-            <p class="pdp-manifest-total">12 lbs every box &middot; skip, pause or cancel anytime &middot; [CADENCE — every 4–10 weeks per OF-SUB20?]</p>
+            <p class="pdp-manifest-total">12 lbs every box &middot; skip, pause or cancel anytime &middot; ships every 4, 6, 8 or 10 weeks</p>
 
             <div class="ship-selector" id="ship-selector">
               <div class="ship-selector-inner">
