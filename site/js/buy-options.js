@@ -122,6 +122,16 @@
     var price = zonePrice();
     var plan = state.mode === "sub" ? selectedPlan() : null;
     var out = [{ label: plan ? "Box · " + plan.label : "Box", amount: plan ? subPrice(plan, price) : price }];
+    if (PERK) {
+      // Subscribe page: name the sausage, then list the free items on a subscription.
+      var mix = window.RicciPackMix && window.RicciPackMix.get(PRODUCT);
+      out[0].label = { hot: "10 lb hot sausage", sweet: "10 lb sweet sausage" }[mix] || "10 lb sausage (5 hot, 5 sweet)";
+      if (plan) {
+        out[0].label += " · " + plan.label;
+        out.push({ label: "Lil's meatballs (2 lb)", amount: 0, free: true });
+        if (window.RicciHolidayBonus) out.push({ label: "Lil's sausage roll", amount: 0, free: true });
+      }
+    }
     if (state.sauce) out.push({ label: "Lil's sauce (1 qt)", amount: ADDON.price });
     SAUSAGE.forEach(function (a) {
       if (state[a.key]) out.push({ label: "+" + state[a.key] + " lb " + a.name + " sausage", amount: size(state[a.key]).price });
@@ -377,6 +387,7 @@
     });
     if (!boxes.length) return;
     document.addEventListener("ricci:ship-state", render);
+    document.addEventListener("ricci:pack-mix", render); // summary names the mix
     render();
     loadPlans();
   }

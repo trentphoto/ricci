@@ -178,7 +178,7 @@
       var add = canShip(state) ? addOn(el.getAttribute("data-tier"), group) : null;
       var shipLabel = group === "AK" ? "UPS 2nd Day Air to Alaska" : "Shipping to " + name;
       var html = lines.map(function (l) {
-        return "<div><dt>" + l.label + "</dt><dd>" + fmt(l.amount) + "</dd></div>";
+        return "<div><dt>" + l.label + "</dt><dd>" + (l.free ? "Free" : fmt(l.amount)) + "</dd></div>";
       }).join("");
       if (add === null) {
         html += '<div class="pb-ship"><dt>' + shipLabel + '</dt><dd>' +
