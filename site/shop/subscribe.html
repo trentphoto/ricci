@@ -63,9 +63,10 @@
   <script>
   /* No ?h= → the base page (free meatballs for life, no holiday bonus).
      ?h=<key> → that holiday's wrapper + bonus. Bonus is the only thing a holiday
-     changes besides copy. kind: "first" = first box only, "life" = every box. */
+     changes besides copy. kind: "first" = first box only, "life" = every box.
+     until (UTC ISO): after it, ?h=<key> falls back to the base page. */
   window.HOLIDAYS = {
-    smallbizsaturday: { eyebrow: "Small Business Weekend", ends: " · Ends Sunday 11:59 pm ET", closer: "Support a Family Shop Since 1945.",
+    smallbizsaturday: { eyebrow: "Small Business Weekend", ends: " · Ends Sunday 11:59 pm ET", until: "2026-11-30T04:59:59Z", closer: "Support a Family Shop Since 1945.",
                  bonus: "Lil's sausage roll", qty: "FREE 1", kind: "life", handle: "free-lils-sausage-roll", img: "../assets/img/sausage-rolls-tray.webp",
                  desc: "Mancini's dough wrapped around our hot sausage and Grande cheese, baked at the shop, then frozen." },
     christmas: { eyebrow: "Christmas Offer", ends: "", closer: "Put It on the Christmas Table.",
@@ -79,7 +80,10 @@
                  desc: "The same San Marzano sauce we ladle on every meatball and sausage sandwich at the shop. Made in-house, frozen in a quart tub." }
   };
   (function () {
-    var h = window.HOLIDAYS[new URLSearchParams(location.search).get("h")];
+    var key = new URLSearchParams(location.search).get("h");
+    var h = window.HOLIDAYS[key];
+    if (h && h.until && Date.now() > Date.parse(h.until)) h = null;
+    window.RicciHolidayKey = h ? key : null;
     document.documentElement.classList.add(h ? "is-holiday" : "is-base");
     if (!h) return;
     // Shopify $0 product added to subscription carts; "life" puts it on the box's plan so it renews.
@@ -99,6 +103,7 @@
     });
   })();
   </script>
+  <script src="../js/subscribe-experiment.js"></script>
   <style>.is-base [data-holiday-only]{display:none!important}.is-holiday [data-base-only]{display:none!important}</style>
   <div data-holiday-only class="holiday-banner" style="background:#7a1f1f;color:#fff;text-align:center;padding:10px 16px;font-weight:600;font-size:0.95rem;">
     <span data-h="banner"></span><span data-h="ends"></span>
@@ -669,7 +674,8 @@
   <script src="../js/pixel-events.js" defer></script>
   <script src="../js/pack-mix.js" defer></script><script src="../js/buy-now.js" defer></script>
   <script src="../js/buy-options.js" defer></script>
-  <!-- Not in the italian-pack-v5 split test. Add its own lp-tracker slug before launch. -->
+  <!-- LP-SUB: own CRM test "subscribe"; variant = live ?h= key or "base". -->
+  <script src="../js/subscribe-events.js" defer></script><script src="../js/lp-tracker.js" data-experiment-global="RicciSubscribeExperiment" data-slug="subscribe" data-buy="[data-buy-now][data-id='ricci-10lb-box']" defer></script>
 <script src="../js/pack-videos.js" defer></script>
 </body>
 </html>

@@ -1,3 +1,15 @@
+/* Subscription-offer visitors (shop/subscribe.html?h=…, flag set by
+   subscribe-experiment.js for this tab) don't see the Italian Pack: it bundles
+   the same freebies at a price that undercuts the offer. Runs before the nav
+   guard so pages without a drawer still hide it. */
+(function () {
+  try { if (sessionStorage.getItem('ricci_sub_offer') !== '1') return; } catch (_) { return; }
+  document.querySelectorAll('a[href*="pittsburgh-italian-pack"]').forEach(function (a) {
+    var box = a.closest('li, .product-card') || a;
+    box.remove();
+  });
+})();
+
 (function () {
   var toggle = document.getElementById('site-nav-toggle');
   var nav = document.getElementById('primary-nav');

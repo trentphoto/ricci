@@ -49,7 +49,7 @@
 
   function attributes() {
     var attrs = read(ATTR_KEY) || {};
-    var exp = window.RicciItalianPackExperiment;
+    var exp = window.RicciSubscribeExperiment || window.RicciItalianPackExperiment;
     if (exp && exp.active) {
       attrs.experiment = exp.experiment;
       attrs.experiment_variant = exp.variant;
