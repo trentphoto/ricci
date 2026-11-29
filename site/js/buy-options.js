@@ -77,10 +77,8 @@
     " ... on SellingPlanFixedAmountPriceAdjustment { adjustmentAmount { amount } }" +
     " ... on SellingPlanFixedPriceAdjustment { price { amount } } } } } } } } } }";
 
-  /* <html data-sub-perk="meatballs"> (shop/subscribe.html): subscribing costs the
-     same as one-time and the perk is free meatballs, so the $20 plan discount is
-     not shown. Needs a 0%-discount selling plan in Shopify before launch, or
-     checkout still takes the plan's discount. */
+  /* <html data-sub-perk="meatballs"> (shop/subscribe.html): the subscription perk is
+     free meatballs for life, on top of whatever discount the selling plan carries. */
   var PERK = document.documentElement.getAttribute("data-sub-perk") === "meatballs";
   /* On the subscribe page one-time and subscribe are different Shopify products:
      one-time = the page's data-id (ricci-10lb-box), subscribe = this one. */
@@ -99,7 +97,6 @@
   }
 
   function subPrice(plan, price) {
-    if (PERK) return price;
     var adj = plan && plan.priceAdjustments[0] && plan.priceAdjustments[0].adjustmentValue;
     if (!adj) return price;
     if (adj.adjustmentPercentage != null) return price * (1 - adj.adjustmentPercentage / 100);
@@ -186,7 +183,7 @@
             fmt(sub) + (save > 0 ? ' <s>' + fmt(price) + '</s>' : '') +
           '</span>' +
           '<span class="bo-opt-body">' +
-            '<span class="bo-opt-sub">' + (PERK ? '2 lb of Lil\'s meatballs free in every box, for life. ' : save > 0 ? 'Save ' + fmt(save) + ' on every box. ' : '') + 'Skip or cancel anytime.</span>' +
+            '<span class="bo-opt-sub">' + (PERK ? (save > 0 ? 'Save ' + fmt(save) + ' on every box, plus 2 lb of Lil\'s meatballs free, for life. ' : '2 lb of Lil\'s meatballs free in every box, for life. ') : save > 0 ? 'Save ' + fmt(save) + ' on every box. ' : '') + 'Skip or cancel anytime.</span>' +
             '<select class="bo-freq" aria-label="Delivery frequency">' +
               plans.map(function (p) {
                 return '<option value="' + p.id + '"' + (plan && p.id === plan.id ? " selected" : "") + '>' + p.label + '</option>';
