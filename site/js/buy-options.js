@@ -332,8 +332,12 @@
     }
     if (state.mode === "sub" && selectedPlan()) out[0].sellingPlanId = selectedPlan().id;
     // Holiday bonus (shop/subscribe.html?h=…): a $0 product, subscribers only, first box.
-    var bonus = window.RicciHolidayBonus && window.RicciShopifyVariants && window.RicciShopifyVariants[window.RicciHolidayBonus];
-    if (bonus && state.mode === "sub" && bonus.variantId) out.push({ variantId: bonus.variantId, qty: 1 });
+    var hb = window.RicciHolidayBonus;
+    var bonus = hb && window.RicciShopifyVariants && window.RicciShopifyVariants[hb.handle];
+    if (bonus && state.mode === "sub" && bonus.variantId) {
+      // For life: same selling plan as the box (the bonus product sits in the box's plan group in Shopify).
+      out.push(hb.life && selectedPlan() ? { variantId: bonus.variantId, qty: 1, sellingPlanId: selectedPlan().id } : { variantId: bonus.variantId, qty: 1 });
+    }
     if (state.sauce) {
       var map = window.RicciShopifyVariants;
       var entry = map && map[ADDON.id];

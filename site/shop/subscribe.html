@@ -66,13 +66,13 @@
      changes besides copy. kind: "first" = first box only, "life" = every box. */
   window.HOLIDAYS = {
     smallbizsaturday: { eyebrow: "Small Business Weekend", ends: "Ends Sunday 11:59 pm ET", closer: "Support a Family Shop Since 1945.",
-                 bonus: "Lil's sausage roll", qty: "FREE 1", kind: "first", handle: "free-lils-sausage-roll", img: "../assets/img/sausage-rolls-tray.webp",
+                 bonus: "Lil's sausage roll", qty: "FREE 1", kind: "life", handle: "free-lils-sausage-roll", img: "../assets/img/sausage-rolls-tray.webp",
                  desc: "Mancini's dough wrapped around our hot sausage and Grande cheese, baked at the shop, then frozen." },
     christmas: { eyebrow: "Christmas Offer", ends: "Ends [DATE — ship-by cutoff]", closer: "Put It on the Christmas Table.",
                  bonus: "Lil's sausage roll", qty: "FREE 1", kind: "first", handle: "free-lils-sausage-roll", img: "../assets/img/sausage-rolls-tray.webp",
                  desc: "Mancini's dough wrapped around our hot sausage and Grande cheese, baked at the shop, then frozen." },
     newyear:   { eyebrow: "New Year Offer", ends: "Ends [DATE]", closer: "Start the Year Stocked.",
-                 bonus: "Lil's sausage roll", qty: "FREE 1", kind: "life", img: "../assets/img/sausage-rolls-tray.webp",
+                 bonus: "Lil's sausage roll", qty: "FREE 1", kind: "life", handle: "free-lils-sausage-roll", img: "../assets/img/sausage-rolls-tray.webp",
                  desc: "Mancini's dough wrapped around our hot sausage and Grande cheese, baked at the shop, then frozen." },
     easter:    { eyebrow: "Easter Offer", ends: "Ends [DATE]", closer: "Set the Easter Table.",
                  bonus: "quart of Lil's sauce", qty: "FREE 1 qt", kind: "first", img: "../assets/img/lils-tomato-sauce-quart.webp",
@@ -82,7 +82,8 @@
     var h = window.HOLIDAYS[new URLSearchParams(location.search).get("h")];
     document.documentElement.classList.add(h ? "is-holiday" : "is-base");
     if (!h) return;
-    window.RicciHolidayBonus = h.handle || null; // Shopify $0 product added to subscription carts
+    // Shopify $0 product added to subscription carts; "life" puts it on the box's plan so it renews.
+    window.RicciHolidayBonus = h.handle ? { handle: h.handle, life: h.kind === "life" } : null;
     var when = h.kind === "life" ? "in every box, for life" : "in your first box";
     h.banner = h.eyebrow.replace(" Offer", "") + ": free " + h.bonus + " " + when;
     h.bonusline = "Subscribe during this offer and you also get a free " + h.bonus + " " + when + ".";
@@ -699,6 +700,7 @@
           <li><a href="../hot-foods/meatball-sandwich.html">Lil's Meatball Sandwich</a></li>
           <li><a href="../hot-foods/banana-pepper-sandwich.html">Banana Pepper</a></li>
           <li><a href="../hot-foods/sausage-rolls.html">Lil's Sausage Rolls</a></li>
+          <li><a href="../pepperoni-roll.html">Pepperoni Roll · Mondays</a></li>
           <li><a href="../hot-foods/sausage-lasagna.html">Sausage Lasagna</a></li>
           <li><a href="../hot-foods/mac-and-cheese.html">Mac 'n Cheese</a></li>
           <li><a href="../hot-foods/pasta-e-fagioli.html">Pasta e' Fagioli</a></li>
