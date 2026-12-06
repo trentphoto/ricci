@@ -87,7 +87,7 @@
     /* Preselect the state so checkout opens with that state's shipping rate. */
     var ship = window.RicciShipping;
     if (ship) {
-      var addr = { country: "US", provinceCode: ship.getState() };
+      var addr = { country: "US", province: ship.getState() };
       if (ship.getGroup() === "AK" && ship.zip()) addr.zip = ship.zip();
       input.buyerIdentity.countryCode = "US";
       input.buyerIdentity.deliveryAddressPreferences = [{ deliveryAddress: addr }];
