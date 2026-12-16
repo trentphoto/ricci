@@ -3,22 +3,44 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const allocator = readFileSync('site/js/italian-pack-experiment.js', 'utf8');
-function assign(current, random=0, cookie='', search='') {
+function assign(current, random=0, cookie='', search='', blocked=false) {
  const document={currentScript:{getAttribute:()=>current}};
- Object.defineProperty(document,'cookie',{get:()=>cookie,set:v=>{cookie=v.split(';')[0];}});
+ Object.defineProperty(document,'cookie',{get:()=>cookie,set:v=>{if(!blocked) cookie=v.split(';')[0];}});
  const window={crypto:{getRandomValues:b=>b.fill(random)}};
  let destination;
  vm.runInNewContext(allocator,{window,document,URLSearchParams,Uint8Array,navigator:{userAgent:'test visitor'},location:{hostname:'riccisausage.com',search,hash:'#box',replace:v=>destination=v}});
  return {context:window.RicciItalianPackExperiment,cookie,destination};
 }
-test('six live allocations and saved assignments',()=>{
- for(const [n,variant] of ['control','free','grill-pan','minimal','butcher','table'].entries()) {
-  const result=assign('control',n,'','?utm_source=facebook');
-  assert.equal(result.context.variant,variant);
-  if(n) assert.match(result.destination,/\?utm_source=facebook#box$/);
+const designs = ['butcher-sauce','free-sauce','minimal-sauce','butcher-free-sauce'];
+test('v6 assigns sauce designs evenly and retains the new cookie across legacy URLs',()=>{
+ const old = 'ricci_italian_pack_v5='+encodeURIComponent(JSON.stringify({variant:'free',visitor:'a'.repeat(32)}));
+ for(let n=0;n<256;n++) {
+  const variant=designs[n%4];
+  const result=assign('control',n,old,'?utm_source=facebook');
+  assert.equal(result.context.experiment,'italian-pack-v6');
+  assert.equal(result.destination,'/shop/pittsburgh-italian-pack-'+variant+'?utm_source=facebook#box');
+  assert.match(result.cookie,/^ricci_italian_pack_v6=/);
   assert.equal(assign(variant,0,result.cookie).context.active,true);
+  assert.equal(assign('free',0,result.cookie).context.variant,variant);
  }
- assert.equal(assign('minimal',0,'','?preview=1').context.active,false);
+ for(const variant of designs) {
+  const page=readFileSync('site/shop/pittsburgh-italian-pack-'+variant+'.html','utf8');
+  assert.ok(page.includes('data-slug="italian-pack-v6"'));
+  assert.ok(page.includes('data-variant="'+variant+'"'));
+  assert.ok(page.includes('data-id="pittsburgh-italian-pack-sauce"'));
+ }
+});
+test('legacy links, pinned ads, previews and blocked cookies',()=>{
+ for(const variant of ['control','free','minimal','butcher','butcher-free','grill-pan','table']) {
+  assert.equal(assign(variant).destination,'/shop/pittsburgh-italian-pack-butcher-sauce#box');
+  assert.equal(assign(variant,0,'','?preview=1').destination,undefined);
+  assert.equal(assign(variant,0,'','',true).destination,'/shop/pittsburgh-italian-pack-butcher-sauce#box');
+ }
+ assert.equal(assign('butcher-sauce',0,'','',true).context.active,false);
+ assert.equal(assign('free',0,'','?offer=free').destination,'/shop/pittsburgh-italian-pack-free-sauce?offer=free#box');
+ const pinned=assign('free-sauce',0,'','?offer=free');
+ assert.equal(pinned.context.active,false);
+ assert.equal(pinned.destination,undefined);
 });
 const videoCode=readFileSync('site/js/pack-videos.js','utf8');
 async function players(reduced=false, native=false) {

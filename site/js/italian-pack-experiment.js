@@ -1,21 +1,12 @@
-/* Pittsburgh Italian Pack v5: 4 designs × 2 offers = 8 pages, uniform draw
- * (equivalent to drawing design and offer independently). "-sauce" pages swap
- * the sausage roll for a quart of Lil's sauce and sell their own Shopify
- * product. Preview with ?preview=1. Deploy CRM italian-pack-v5 first.
- * v2 (six versions) is archived; its retired pages (original, grill pan,
- * table) only route new visitors into this test. */
+/* Pittsburgh Italian Pack v6: four sauce designs at 25% each.
+ * Older pages remain accessible with ?preview=1 and route regular traffic.
+ * Deploy CRM italian-pack-v6 first. */
 (function () {
   "use strict";
-  var experiment = "italian-pack-v5";
-  var variants = ["butcher", "free", "minimal", "butcher-free",
-    "butcher-sauce", "free-sauce", "minimal-sauce", "butcher-free-sauce"];
-  // Retired v2 pages still receive ad traffic: assign and redirect, never count.
-  var routers = ["control", "grill-pan", "table"];
+  var experiment = "italian-pack-v6";
+  var variants = ["butcher-sauce", "free-sauce", "minimal-sauce", "butcher-free-sauce"];
+  var routers = ["control", "grill-pan", "table", "butcher", "free", "minimal", "butcher-free"];
   var paths = {
-    butcher: "/shop/pittsburgh-italian-pack-butcher",
-    free: "/shop/pittsburgh-italian-pack-free",
-    minimal: "/shop/pittsburgh-italian-pack-minimal",
-    "butcher-free": "/shop/pittsburgh-italian-pack-butcher-free",
     "butcher-sauce": "/shop/pittsburgh-italian-pack-butcher-sauce",
     "free-sauce": "/shop/pittsburgh-italian-pack-free-sauce",
     "minimal-sauce": "/shop/pittsburgh-italian-pack-minimal-sauce",
@@ -32,11 +23,18 @@
 
   // Ads that promise free meatballs link with ?offer=free: pin to that page, outside the test.
   if (query.get("offer") === "free") {
-    if (current !== "free") location.replace(paths.free + location.search + location.hash);
+    if (current !== "free-sauce") location.replace(paths["free-sauce"] + location.search + location.hash);
     return;
   }
 
-  var key = "ricci_italian_pack_v5";
+  // Without persistent assignment, serve a sauce page outside the test.
+  function fallback() {
+    if (routers.indexOf(current) !== -1) {
+      location.replace(paths["butcher-sauce"] + location.search + location.hash);
+    }
+  }
+
+  var key = "ricci_italian_pack_v6";
   var saved;
   try {
     var cookie = document.cookie.split("; ").find(function (s) { return s.indexOf(key + "=") === 0; });
@@ -44,7 +42,7 @@
   } catch (_) {}
   if (!saved || variants.indexOf(saved.variant) === -1 || !/^[a-f0-9]{32}$/.test(saved.visitor)) {
     // No reliable persistent assignment means no experiment; the page still works.
-    if (!window.crypto || !window.crypto.getRandomValues) return;
+    if (!window.crypto || !window.crypto.getRandomValues) return fallback();
     var bytes = new Uint8Array(17);
     window.crypto.getRandomValues(bytes);
     // Reject the remainder so every version has exactly equal probability.
@@ -59,8 +57,8 @@
     try {
       document.cookie = key + "=" + encodeURIComponent(JSON.stringify(saved)) +
         "; Max-Age=7776000; Path=/; Domain=riccisausage.com; SameSite=Lax; Secure";
-      if (!document.cookie.split("; ").some(function (s) { return s.indexOf(key + "=") === 0; })) return;
-    } catch (_) { return; }
+      if (!document.cookie.split("; ").some(function (s) { return s.indexOf(key + "=") === 0; })) return fallback();
+    } catch (_) { return fallback(); }
   }
   context.variant = saved.variant;
   context.visitor = saved.visitor;
