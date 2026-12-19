@@ -37,11 +37,11 @@
     return '$' + n.toFixed(2);
   }
 
-  // $49 flat courtesy fee on Dec 24 pickups (server adds the same; untaxed).
+  // $49 flat courtesy fee on Dec 23–24 pickups (server adds the same; untaxed).
   var XMAS_EVE_FEE = 49;
   function feeNow(subtotal) {
     var d = document.getElementById('c-date');
-    return subtotal > 0 && d && /-12-24$/.test(d.value) ? XMAS_EVE_FEE : 0;
+    return subtotal > 0 && d && /-12-2[34]$/.test(d.value) ? XMAS_EVE_FEE : 0;
   }
   function withTax(subtotal) {
     return subtotal * (1 + TAX_RATE);
@@ -237,7 +237,7 @@
     document.getElementById('cater-review-totals').innerHTML =
       '<dt>Subtotal</dt><dd>' + money(subtotal) + '</dd>' +
       '<dt>Estimated tax (7%)</dt><dd>' + money(subtotal * TAX_RATE) + '</dd>' +
-      (feeNow(subtotal) ? '<dt>Christmas Eve courtesy fee</dt><dd>' + money(feeNow(subtotal)) + '</dd>' : '') +
+      (feeNow(subtotal) ? '<dt>Holiday courtesy fee</dt><dd>' + money(feeNow(subtotal)) + '</dd>' : '') +
       (grat ? '<dt>Tip for the ladies in the shop</dt><dd>' + money(grat) + '</dd>' : '') +
       '<dt class="cater-review-grand-total">Estimated total</dt><dd class="cater-review-grand-total">' + money(withTax(subtotal) + grat + feeNow(subtotal)) + '</dd>';
     var fields = document.getElementById('cater-form').elements;
@@ -514,10 +514,19 @@
       note.id = 'c-prep-note';
       note.className = 'cater-prep-note';
       note.style.cssText = 'margin:8px 0 0;font-size:.9em;';
-      note.textContent = 'Christmas Eve pickups are cool-down trays only, chilled for reheating at home. Christmas Eve orders carry a $49 fee to cover extra staff on our busiest day.';
+      note.textContent = 'Christmas Eve pickups are cool-down trays only, chilled for reheating at home.';
       toggle.closest('.cater-field').appendChild(note);
     }
     note.hidden = !coolOnly;
+    var feeNote = document.getElementById('c-fee-note');
+    if (!feeNote) {
+      feeNote = document.createElement('p');
+      feeNote.id = 'c-fee-note';
+      feeNote.style.cssText = 'margin:8px 0 0;font-size:.9em;';
+      feeNote.textContent = 'Orders for pickup Dec 23 or 24 carry a $49 holiday courtesy fee to support our staff on our busiest days.';
+      dateInput.closest('.cater-field').appendChild(feeNote);
+    }
+    feeNote.hidden = !/-12-2[34]$/.test(dateInput.value);
   }
 
   window.RicciCatering = { open: openModal };

@@ -241,6 +241,16 @@
         '<b>+ ' + esc(u.label) + '</b><span>' + money(items[u.id].priceCents) + '</span></button>';
     }).join('') : '';
 
+    // $49 holiday courtesy fee for Dec 23–24 pickups (server adds the same line).
+    var s0 = slot(), fee = count && s0 && /-12-2[34]$/.test(s0.date) ? 4900 : 0;
+    var feeEl = $('po-fee');
+    if (!feeEl) {
+      feeEl = document.createElement('p'); feeEl.id = 'po-fee'; feeEl.className = 'po-fine';
+      $('po-subtotal').parentNode.insertAdjacentElement('beforebegin', feeEl);
+    }
+    feeEl.hidden = !fee;
+    feeEl.textContent = 'Holiday courtesy fee: ' + money(4900) + '. Orders for pickup Dec 23 or 24 carry a $49 holiday courtesy fee to support our staff on our busiest days.';
+    sub += fee;
     $('po-subtotal').textContent = money(sub);
     $('po-submit').disabled = !count || !slots.length;
     $('po-submit').textContent = !slots.length ? 'Online ordering is closed' : count ? 'Checkout · ' + money(sub) : 'Add something to order';
