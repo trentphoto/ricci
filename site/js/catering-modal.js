@@ -37,6 +37,12 @@
     return '$' + n.toFixed(2);
   }
 
+  // $49 flat courtesy fee on Dec 24 pickups (server adds the same; untaxed).
+  var XMAS_EVE_FEE = 49;
+  function feeNow(subtotal) {
+    var d = document.getElementById('c-date');
+    return subtotal > 0 && d && /-12-24$/.test(d.value) ? XMAS_EVE_FEE : 0;
+  }
   function withTax(subtotal) {
     return subtotal * (1 + TAX_RATE);
   }
@@ -183,7 +189,7 @@
       if (row) row.classList.toggle('has-qty', q > 0);
     });
     var el = document.getElementById('cater-total');
-    if (el) el.textContent = money(withTax(total) + gratuityFor(total));
+    if (el) el.textContent = money(withTax(total) + gratuityFor(total) + feeNow(total));
     var pctAmt = document.getElementById('c-grat-pct-amt');
     if (pctAmt) pctAmt.textContent = total > 0 ? '(' + money(Math.round(total * 20) / 100) + ')' : '';
     var buns = document.getElementById('cater-bun-count');
@@ -231,8 +237,9 @@
     document.getElementById('cater-review-totals').innerHTML =
       '<dt>Subtotal</dt><dd>' + money(subtotal) + '</dd>' +
       '<dt>Estimated tax (7%)</dt><dd>' + money(subtotal * TAX_RATE) + '</dd>' +
+      (feeNow(subtotal) ? '<dt>Christmas Eve courtesy fee</dt><dd>' + money(feeNow(subtotal)) + '</dd>' : '') +
       (grat ? '<dt>Tip for the ladies in the shop</dt><dd>' + money(grat) + '</dd>' : '') +
-      '<dt class="cater-review-grand-total">Estimated total</dt><dd class="cater-review-grand-total">' + money(withTax(subtotal) + grat) + '</dd>';
+      '<dt class="cater-review-grand-total">Estimated total</dt><dd class="cater-review-grand-total">' + money(withTax(subtotal) + grat + feeNow(subtotal)) + '</dd>';
     var fields = document.getElementById('cater-form').elements;
     var pickup = new Date(fields.date.value + 'T' + fields.time.value);
     document.getElementById('cater-review-pickup').textContent = pickup.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) + ' at ' + pickup.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '\nIn-store pickup · ' +
@@ -492,6 +499,7 @@
     var toggle = document.getElementById('c-prep-toggle');
     if (!dateInput || !toggle) return;
     var coolOnly = /-12-24$/.test(dateInput.value);
+    recalcTotal();
     var hot = toggle.querySelector('[data-prep="hot"]');
     hot.disabled = coolOnly;
     if (coolOnly) {
@@ -506,7 +514,7 @@
       note.id = 'c-prep-note';
       note.className = 'cater-prep-note';
       note.style.cssText = 'margin:8px 0 0;font-size:.9em;';
-      note.textContent = 'Christmas Eve pickups are cool-down trays only, chilled for reheating at home.';
+      note.textContent = 'Christmas Eve pickups are cool-down trays only, chilled for reheating at home. Christmas Eve orders carry a $49 fee to cover extra staff on our busiest day.';
       toggle.closest('.cater-field').appendChild(note);
     }
     note.hidden = !coolOnly;
