@@ -249,7 +249,7 @@
       $('po-subtotal').parentNode.insertAdjacentElement('beforebegin', feeEl);
     }
     feeEl.hidden = !fee;
-    feeEl.textContent = 'Holiday courtesy fee: ' + money(9900) + '. Orders for pickup Dec 23 or 24 carry a $99 holiday courtesy fee to support our staff on our busiest days.';
+    feeEl.textContent = 'Holiday courtesy fee: ' + money(9900) + '. We\'re at capacity for Dec 23 and 24, and our crew is working double time so your family\'s trays are ready. If you need a pickup on one of those days, a $99 holiday fee goes to our staff, and we\'ll do our best to make it work. Thank you for supporting them.';
     sub += fee;
     $('po-subtotal').textContent = money(sub);
     $('po-submit').disabled = !count || !slots.length;

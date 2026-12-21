@@ -523,7 +523,7 @@
       feeNote = document.createElement('p');
       feeNote.id = 'c-fee-note';
       feeNote.style.cssText = 'margin:8px 0 0;font-size:.9em;';
-      feeNote.textContent = 'Orders for pickup Dec 23 or 24 carry a $99 holiday courtesy fee to support our staff on our busiest days.';
+      feeNote.textContent = 'We\'re at capacity for Dec 23 and 24, and our crew is working double time so your family\'s trays are ready. If you need a pickup on one of those days, a $99 holiday fee goes to our staff, and we\'ll do our best to make it work. Thank you for supporting them.';
       dateInput.closest('.cater-field').appendChild(feeNote);
     }
     feeNote.hidden = !/-12-2[34]$/.test(dateInput.value);
