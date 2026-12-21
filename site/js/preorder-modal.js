@@ -245,7 +245,13 @@
     });
   }
 
+  // Roll pre-orders paused through Dec 25 (matches CRM PREORDER_PAUSED_UNTIL).
+  var PAUSED_UNTIL = '2026-12-26';
+  var PAUSED_MSG = 'Due to increased demand for Christmas orders, pepperoni and sausage roll pre-orders are paused until Saturday, Dec 26.';
+  function paused() { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) < PAUSED_UNTIL; }
+
   function errorMessage(code, max) {
+    if (code === 'paused') return PAUSED_MSG;
     if (code === 'payments_unavailable' || code === 'checkout_unavailable') {
       return 'Online pre-orders are temporarily unavailable — please call the shop at 412-331-9531 to reserve.';
     }
@@ -278,6 +284,11 @@
       });
     }
     document.getElementById('preorder-submit').addEventListener('click', submit);
+    if (paused()) {
+      var pb = document.getElementById('preorder-submit');
+      pb.disabled = true; pb.textContent = 'Pre-orders paused';
+      var ps = pb.closest('form, .cater-modal, #preorder-inline'); ps = ps && ps.querySelector('.crm-status'); if (ps) ps.textContent = PAUSED_MSG;
+    }
 
     modal.querySelectorAll('.cater-qty button').forEach(function (b) {
       b.addEventListener('click', function () {
