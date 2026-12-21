@@ -37,8 +37,8 @@
     return '$' + n.toFixed(2);
   }
 
-  // $49 flat courtesy fee on Dec 23–24 pickups (server adds the same; untaxed).
-  var XMAS_EVE_FEE = 49;
+  // $99 flat courtesy fee on Dec 23–24 pickups (server adds the same; untaxed).
+  var XMAS_EVE_FEE = 99;
   function feeNow(subtotal) {
     var d = document.getElementById('c-date');
     return subtotal > 0 && d && /-12-2[34]$/.test(d.value) ? XMAS_EVE_FEE : 0;
@@ -523,7 +523,7 @@
       feeNote = document.createElement('p');
       feeNote.id = 'c-fee-note';
       feeNote.style.cssText = 'margin:8px 0 0;font-size:.9em;';
-      feeNote.textContent = 'Orders for pickup Dec 23 or 24 carry a $49 holiday courtesy fee to support our staff on our busiest days.';
+      feeNote.textContent = 'Orders for pickup Dec 23 or 24 carry a $99 holiday courtesy fee to support our staff on our busiest days.';
       dateInput.closest('.cater-field').appendChild(feeNote);
     }
     feeNote.hidden = !/-12-2[34]$/.test(dateInput.value);
